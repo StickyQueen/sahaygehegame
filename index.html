@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Саха өбүгэтэ — Предки саха</title>
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Unbounded:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #2b482b;
+            background-image: radial-gradient(circle at 20% 30%, #3f6b3f 0%, #1a321a 100%);
+            color: #f0ecd9;
+            min-height: 100vh;
+        }
+
+        .presentation {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 30px 25px;
+        }
+
+        /* ТИТУЛЬНЫЙ СЛАЙД */
+        .title-slide {
+            background: #5f3d26e0;
+            backdrop-filter: blur(10px);
+            border: 8px solid #c99e6e;
+            border-radius: 120px 120px 40px 40px;
+            padding: 70px 40px;
+            text-align: center;
+            box-shadow: 0 30px 0 #5a3921, 0 40px 40px -10px #0f1f0f;
+            margin-bottom: 50px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .title-slide::before {
+            content: "ⵔ";
+            font-size: 15rem;
+            color: #d4a56c30;
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            transform: rotate(45deg);
+        }
+
+        .title-slide h1 {
+            font-family: 'Unbounded', cursive;
+            font-size: 5rem;
+            color: #f8e4b5;
+            text-shadow: 8px 8px 0 #4f2f16, 0 0 20px #ffd78c;
+            margin-bottom: 20px;
+        }
+
+        .title-slide .sub {
+            font-size: 2rem;
+            background: #4f6d4f;
+            color: #fff1ce;
+            padding: 15px 50px;
+            border-radius: 60px;
+            display: inline-block;
+            border: 4px solid #eec27e;
+        }
+
+        /* СИМВОЛ ААЛ ЛУУК МАС */
+        .symbol-section {
+            background: #3a593a;
+            border-radius: 200px 200px 60px 60px;
+            padding: 40px;
+            margin: 50px 0;
+            border: 6px solid #b58954;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .symbol-tree {
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+            font-size: 8rem;
+            line-height: 1;
+            color: #b5d98b;
+            text-shadow: 10px 10px 0 #4f6b2b;
+        }
+
+        .symbol-text {
+            flex: 3;
+        }
+
+        .symbol-text h2 {
+            font-family: 'Unbounded', sans-serif;
+            font-size: 2.5rem;
+            color: #ffe6af;
+            border-bottom: 4px solid #dba46a;
+        }
+
+        .aal-luuk-block {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .aal-luuk-lang {
+            background: #4f6d4f;
+            padding: 20px;
+            border-radius: 40px;
+            border: 3px solid #eec27e;
+        }
+
+        .aal-luuk-lang p {
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+
+        /* ГОЛОСОВЫЕ СООБЩЕНИЯ */
+        .voice-section {
+            background: #3f5e3f;
+            border-radius: 80px;
+            padding: 40px;
+            margin: 50px 0;
+            border: 6px solid #bd9b6b;
+            box-shadow: 0 20px 0 #2f472f;
+        }
+
+        .voice-header {
+            font-size: 2.5rem;
+            font-family: 'Unbounded', sans-serif;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            color: #ffe9b6;
+            margin-bottom: 30px;
+        }
+
+        .voice-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .voice-card {
+            background: #5d7b4d;
+            border-radius: 60px;
+            padding: 25px;
+            border: 5px solid #ffe4a2;
+            box-shadow: 0 12px 0 #2a402a;
+        }
+
+        .voice-message {
+            background: #f3eac1;
+            color: #1f3b1f;
+            border-radius: 40px;
+            padding: 25px;
+            font-size: 1.2rem;
+            line-height: 1.7;
+            border: 4px solid #ddb87b;
+            position: relative;
+            margin-top: 20px;
+        }
+
+        .voice-message:before {
+            content: '\f086';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            top: -18px;
+            left: 30px;
+            background: #ac7b3c;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 60px;
+        }
+
+        /* ГАЛЕРЕЯ */
+        .gallery-section {
+            background: #416241;
+            border-radius: 70px;
+            padding: 40px;
+            margin: 50px 0;
+            border: 6px solid #cfa56b;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .gallery-card {
+            background: #6b8e5c;
+            border-radius: 50px;
+            padding: 20px;
+            border: 5px solid #ffd58c;
+        }
+
+        .gallery-img {
+            width: 100%;
+            height: 200px;
+            background: #8fae76;
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            border: 4px solid #ffeaa2;
+        }
+
+        .gallery-caption {
+            text-align: center;
+            margin-top: 15px;
+            font-weight: 600;
+        }
+
+        .gallery-caption small {
+            display: block;
+            font-size: 0.9rem;
+            color: #ffecb3;
+        }
+
+        /* ТЕКСТ */
+        .text-block {
+            background: #395539;
+            border-radius: 80px;
+            padding: 45px;
+            margin: 40px 0;
+            border: 6px solid #b88d57;
+        }
+
+        .two-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 45px;
+        }
+
+        .lang-column {
+            background: #527352;
+            padding: 35px;
+            border-radius: 60px;
+            border: 4px solid #e3b67a;
+        }
+
+        .lang-column h2 {
+            font-family: 'Unbounded', sans-serif;
+            font-size: 2.3rem;
+            color: #ffecb3;
+            border-bottom: 4px dotted #d6a15a;
+            padding-bottom: 15px;
+        }
+
+        .lang-column p {
+            font-size: 1.1rem;
+            line-height: 1.9;
+            color: #f7f0d7;
+        }
+
+        /* КАРТОЧКИ СЛОВ */
+        .vocab-title {
+            font-size: 2.8rem;
+            font-family: 'Unbounded', sans-serif;
+            color: #ffde9e;
+            margin: 50px 0 30px;
+            border-left: 15px solid #c49a5e;
+            padding-left: 30px;
+        }
+
+        .word-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin: 30px 0 50px;
+        }
+
+        .word-card {
+            background: #4d6e4d;
+            border-radius: 50px;
+            padding: 25px 20px;
+            box-shadow: 0 15px 0 #2f4a2f;
+            border: 5px solid #edc58c;
+        }
+
+        .word-ru {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #ffdc9f;
+        }
+
+        .word-sah {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #b9e6b9;
+            margin-top: 10px;
+            border-top: 3px dotted #dbaa62;
+            padding-top: 12px;
+        }
+
+        .word-example {
+            font-size: 1rem;
+            font-style: italic;
+            background: #678d5e;
+            padding: 10px;
+            border-radius: 40px;
+            margin-top: 15px;
+        }
+
+        /* КОЛЕСО ВИКТОРИНЫ */
+        .wheel-section {
+            background: #4b694b;
+            border-radius: 80px;
+            padding: 40px;
+            margin: 60px 0;
+            border: 6px solid #dba668;
+            text-align: center;
+        }
+
+        .wheel-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .wheel {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: #cda776;
+            border: 12px solid #fbe39f;
+            position: relative;
+            overflow: hidden;
+            transition: transform 2s ease;
+            box-shadow: 0 20px 0 #7e5e37;
+        }
+
+        .wheel-sector {
+            position: absolute;
+            width: 50%;
+            height: 50%;
+            transform-origin: bottom right;
+            left: 0;
+            top: 0;
+            background: conic-gradient(#f5d58c 0deg 36deg, #eab974 36deg 72deg, #d4974a 72deg 108deg, #c6853a 108deg 144deg, #b36f2a 144deg 180deg, #a35f1f 180deg 216deg, #945315 216deg 252deg, #85450c 252deg 288deg, #763708 288deg 324deg, #672a05 324deg 360deg);
+            clip-path: polygon(100% 0, 0 100%, 100% 100%);
+        }
+
+        .spin-btn {
+            background: #bb813b;
+            padding: 20px 50px;
+            font-size: 2rem;
+            border-radius: 60px;
+            border: 6px solid #ffdcaa;
+            cursor: pointer;
+            box-shadow: 0 10px 0 #68481b;
+        }
+
+        /* ИГРА "УГАДАЙ СЛОВО ПО КАРТИНКЕ" */
+        .pictionary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .pictionary-card {
+            background: #5f8153;
+            border-radius: 40px;
+            padding: 20px;
+            border: 4px solid #f5cd94;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .pictionary-emoji {
+            font-size: 4rem;
+        }
+
+        .pictionary-word {
+            font-size: 1.3rem;
+            background: #2f542f;
+            padding: 10px;
+            border-radius: 40px;
+            margin-top: 10px;
+            width: 100%;
+            border: none;
+            color: white;
+            text-align: center;
+        }
+
+        .pictionary-word::placeholder {
+            color: #ccd;
+        }
+
+        /* ТРОПА ПРЕДКОВ */
+        .trail-game {
+            background: #3b5e3b;
+            border-radius: 70px;
+            padding: 30px;
+            border: 6px solid #e7b573;
+        }
+
+        .trail-map {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .trail-node {
+            background: #c1a065;
+            aspect-ratio: 1/1;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: 5px solid #faeac5;
+            box-shadow: 0 8px 0 #7b5f35;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .trail-node.revealed {
+            background: #8fc98f;
+            box-shadow: 0 4px 0 #3d733d;
+            transform: translateY(4px);
+        }
+
+        .reset-btn {
+            background: #9c6f35;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.3rem;
+            border-radius: 60px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 8px 0 #5b401d;
+            margin-top: 20px;
+            border: 4px solid #fcd38b;
+        }
+
+        .game-message {
+            font-size: 1.3rem;
+            background: #4f784f;
+            padding: 20px;
+            border-radius: 50px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #eedbaa;
+        }
+
+        @media (max-width: 700px) {
+            .two-columns, .voice-container, .aal-luuk-block {
+                grid-template-columns: 1fr;
+            }
+            .wheel { width: 200px; height: 200px; }
+        }
+    </style>
+</head>
+<body>
+<div class="presentation">
+
+    <!-- ТИТУЛ -->
+    <div class="title-slide">
+        <h1>САХА ҮҺҮЙЭЭННЭРЭ</h1>
+        <div class="sub">Саха өбүгэтэ · Предки саха</div>
+    </div>
+
+    <!-- СИМВОЛ ААЛ ЛУУК МАС -->
+    <div class="symbol-section">
+        <div class="symbol-tree">🌳✨</div>
+        <div class="symbol-text">
+            <h2>Аал Луук Мас — Мировое древо</h2>
+            <div class="aal-luuk-block">
+                <div class="aal-luuk-lang">
+                    <p><strong>Рус:</strong> Священное дерево, соединяющее верхний, средний и нижний миры. Предки саха верили, что через него духи предков передают благословение. Возле Аал Луук Мас совершали алгыс — обрядовые благопожелания.</p>
+                </div>
+                <div class="aal-luuk-lang">
+                    <p><strong>Саха:</strong> Үөһээ, орто, аллараа дойдуну ситимниир ытык мас. Саха өбүгэлэрэ өбүгэлэрин куттара ол нөҥүө алгыһы тиэрдэллэр диэн итэҕэйэллэрэ. Аал Луук Мас чугаһыгар алгыс, үтүө баҕа санаа сиэрэ-туома ыытыллара.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ГОЛОСА ПРЕДКОВ (исправлено) -->
+    <div class="voice-section">
+        <div class="voice-header">
+            <i class="fas fa-drum"></i> Голоса предков · Үһүйээннэр тыллара
+        </div>
+        <div class="voice-container">
+            <div class="voice-card">
+                <div class="voice-message">
+                    <strong>Охота на оленя:</strong> Олень давал всё — мясо, шкуру на одежду, кости для орудий. Охотники уходили на недели, делали ловушки и засады. Перед охотой просили у духа природы и покровителя охотников Байанайа благословение на предстоящую охоту и давали взамен еду и другие дары.
+                </div>
+            </div>
+            <div class="voice-card">
+                <div class="voice-message">
+                    <strong>Таба булда:</strong> Таба барытын биэрэр – эт, тирии, таҥас, сэп-сэбиргэлгэ уҥуоҕу. Булчуттар нэдиэлэни быһа бараллара, сохсо иитэллэрэ уонна тоһуурга олороллоро. Булт иннинэ булчуттар хара тыа иччититтэн Байанайтан көрдөһөллөр, ас-үөл бэрсэллэр.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ГАЛЕРЕЯ (с исправленными подписями) -->
+    <div class="gallery-section">
+        <h2 style="font-size:2.5rem; font-family:Unbounded; margin-bottom:30px;">Нейросеть көрдөрүүтэ · Образы предков</h2>
+        <div class="gallery-grid">
+            <div class="gallery-card"><div class="gallery-img">🏹🦌</div><div class="gallery-caption">Охота на оленя<br><small>Таба булда</small></div></div>
+            <div class="gallery-card"><div class="gallery-img">🔥🧙</div><div class="gallery-caption">Шаманский обряд<br><small>Ойуун дуома</small></div></div>
+            <div class="gallery-card"><div class="gallery-img">🏕️🐴</div><div class="gallery-caption">Стойбище с лошадьми<br><small>Ат түһүлгэтэ</small></div></div>
+            <div class="gallery-card"><div class="gallery-img">🌳🙏</div><div class="gallery-caption">Священное древо Аал Луук Мас<br><small>Аал Луук Мас</small></div></div>
+        </div>
+    </div>
+
+    <!-- ТЕКСТ (исправлен якутский вариант) -->
+    <div class="text-block">
+        <div class="two-columns">
+            <div class="lang-column">
+                <h2>🇷🇺 Русский</h2>
+                <p>Предки народа саха (якутов) пришли на берега Лены несколько веков назад. Они были скотоводами и охотниками. Главным занятием было коневодство и разведение крупного рогатого скота. Лошади давали мясо, кумыс, шкуры. Зимой скот держали в хотонах, кормили сеном, заготовленным летом. Охота была вторым по важности делом. Охотились на лося, северного оленя, медведя, пушного зверя. Использовали луки, копья, ловушки. Рыболовство тоже кормило семью — неводы, сети, остроги. Чтобы выжить в суровом климате, предки создали уникальную культуру. Они почитали духов природы — иччи. Самым важным был дух тайги Баай Байанай. Перед охотой ему приносили угощение. Женщины выделывали шкуры, шили одежду, украшали её бисером и конским волосом. Мужчины ковали ножи, топоры, наконечники стрел. Кузнецы считались людьми с особым даром. Жили в урасе (берестяной юрте) летом и в балагане (деревянной юрте) зимой. Семья была большой, несколько поколений жили вместе. Стариков уважали, их советы были законом. Проводили обряды: алгыс (благословение), ысыах (встреча лета), кормление огня. Огонь считался связью с предками — ему всегда давали первую еду. Шаманы (ойуун) общались с духами, лечили людей, предсказывали погоду. Они носили особый костюм с бубном. Женщины хранили домашний очаг, учили детей традициям. Дети с малых лет помогали пасти скот, собирать ягоды. Выживание зависело от общины — вместе строили изгороди, заготавливали лёд. В долгие зимние вечера рассказывали сказки, пели олонхо (героический эпос). Это передавало историю и веру. Предки саха знали, что человек — часть природы. Брали только необходимое, благодарили духов. Их мудрость помогает нам жить сегодня. Аал Луук Мас — древо жизни — соединяет миры. Мы помним свои корни.</p>
+            </div>
+            <div class="lang-column">
+                <h2>🇸🇦 Саха тыла</h2>
+                <p>Саха өбүгэлэрэ хас да үйэ анараа өттүгэр Өлүөнэ өрүс кытылыгар кэлэн олохсуйбуттара. Сүөһү иитэллэрэ уонна бултууллара. Сүрүн дьарыктара - ат уонна ынах сүөһү иитиитэ. Ат эт, кымыс уонна тирии биэрэрэ. Кыһын сүөһү хотоҥҥа олорор, сайын охсуллубут оту сиир. Булт иккис суолталаах дьарык этэ. Тайаҕы, эһэни, табаны, күндү түүлээҕи бултууллара. Ох сааны, тайыыны, тутталлара, сохсо иитэллэрэ. Балык булда эмиэ дьону аһатара - муҥха, илим. Тымныы сиргэ тыыннаах хааларга өбүгэлэр уникальнай культура оҕорбуттара. Айылҕа иччилэрин ытыктыыллара. Сүрүн айылҕа иччитэ Баай Байанай. Булт иннинэ айылҕаны аһаталлара. Дьахталлар тириини саралыыллар, иистэнэллэр, оҕуруонан уонна кылынан киэргэтэллэрэ. Эр дьон быһаҕы, сүгэни, оҕу уһаналлара. Уустар ураты дьоҕурдаах дьонунан ааҕыллаллара. Сайын ураһаҕа олороллоро, кыһын балаҕаҥҥа. Дьиэ кэргэн улахан этэ, хас да көлүөнэ биир дьиэҕэ олороро. Кырдьаҕастары уубаастыыллара, тылларын истэллэрэ. Ыһыахха алгыс этэллэрэ, уоту аһаталлара. Уот өбүгэлэри кытта сибээс быһыытынан ааҕыллара - хайаан даҕаны бастакы ас бэриллэр этэ. Ойууннар иччилэри кытта кэпсэтэллэрэ, дьону эмтииллэрэ, күн-дьыл туругун сабаҕалыыллара. Дүҥүрдээх ураты таҥаһы кэтэллэрэ. Дьахталлар дьиэни көрөллөрө, оҕолору үгэстэргэ үөрэтэллэрэ. Оҕолор кыра эрдэхтэриттэн сүөһү көрүүтүгэр, отон хомуйуутугар көмөлөһөллөрө. Тыыннаах хаалыы дьонтон тутулуктаах этэ — кинилэр бииргэ күрүө туппуттара уонна мууһу хомуйаллара. Кыһыҥҥы уһун киэһэлэргэ остуоруйа кэпсииллэрэ, олоҥхо ыллыыллара. Остуоруйаны уонна итэҕэли тиэрдэллэрэ. Саха өбүгэлэрэ киһи айылҕа биир чааһа буоларын билэллэрэ. Наадалааҕы эрэ ылаллара, иччилэргэ махтанналлара. Кинилэр өйдөрө-санаалара биһиэхэ билигин олорорго көмөлөһөр. Аал Луук Мас дойдулары ситимниир. Өбүгэлэрбитин өйдүүбүт.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- КАРТОЧКИ СЛОВ -->
+    <h2 class="vocab-title"><i class="fas fa-feather"></i> Тыллар — Слова предков</h2>
+    <div class="word-grid">
+        <div class="word-card"><div class="word-ru">Алгыс</div><div class="word-sah">Алгыс</div><div class="word-example">Благословение, обрядовое благопожелание</div></div>
+        <div class="word-card"><div class="word-ru">Ысыах</div><div class="word-sah">Ыһыах</div><div class="word-example">Праздник встречи лета</div></div>
+        <div class="word-card"><div class="word-ru">Олонхо</div><div class="word-sah">Олоҥхо</div><div class="word-example">Героический эпос, сказание</div></div>
+        <div class="word-card"><div class="word-ru">Ойуун</div><div class="word-sah">Ойуун</div><div class="word-example">Шаман, посредник с духами</div></div>
+        <div class="word-card"><div class="word-ru">Иччи</div><div class="word-sah">Иччи</div><div class="word-example">Дух-хозяин местности</div></div>
+        <div class="word-card"><div class="word-ru">Байанай</div><div class="word-sah">Байанай</div><div class="word-example">Дух охоты и удачи</div></div>
+        <div class="word-card"><div class="word-ru">Ураһа</div><div class="word-sah">Ураһа</div><div class="word-example">Берестяная юрта, летнее жилище</div></div>
+        <div class="word-card"><div class="word-ru">Хотон</div><div class="word-sah">Хотон</div><div class="word-example">Хлев для скота, зимнее помещение</div></div>
+        <div class="word-card"><div class="word-ru">Кымыс</div><div class="word-sah">Кымыс</div><div class="word-example">Кислое кобылье молоко</div></div>
+        <div class="word-card"><div class="word-ru">Сэргэ</div><div class="word-sah">Сэргэ</div><div class="word-example">Коновязь, священный столб</div></div>
+        <div class="word-card"><div class="word-ru">Таба булда</div><div class="word-sah">Таба булда</div><div class="word-example">Охота на оленя</div></div>
+        <div class="word-card"><div class="word-ru">Ат түһүлгэтэ</div><div class="word-sah">Ат түһүлгэтэ</div><div class="word-example">Стойбище с лошадьми</div></div>
+    </div>
+
+    <!-- КОЛЕСО ВИКТОРИНЫ -->
+    <div class="wheel-section">
+        <h2 style="font-size:2.5rem; margin-bottom:30px;">🎡 Колесо знаний · Билии төгүрүгэ</h2>
+        <div class="wheel-container">
+            <div class="wheel" id="wheel"></div>
+            <div>
+                <div class="spin-btn" onclick="spinWheel()">Крути!</div>
+                <p style="margin-top:20px;" id="wheelQuestion"></p>
+            </div>
+        </div>
+        <div id="wheelAnswer" style="font-size:1.5rem; margin-top:30px;"></div>
+    </div>
+
+    <!-- ИГРА "УГАДАЙ ПО КАРТИНКЕ" -->
+    <div style="background:#416241; border-radius:70px; padding:40px; margin:50px 0;">
+        <h2 style="font-size:2.5rem;">🖼️ Угадай слово · Тылы таай</h2>
+        <div class="pictionary-grid" id="pictionaryGrid"></div>
+        <div id="pictionaryScore" style="font-size:1.5rem;">Счёт: 0/10</div>
+    </div>
+
+    <!-- ТРОПА ПРЕДКОВ -->
+    <div class="trail-game">
+        <h2 style="font-size:2.5rem;">🗺️ Тропа предков · Үһүйээннэр суола</h2>
+        <p>Найди пары: слово и его значение (кликни на две карточки)</p>
+        <div class="trail-map" id="trailMap"></div>
+        <div id="trailMsg" class="game-message"></div>
+        <button class="reset-btn" onclick="resetTrail()">Новый путь</button>
+    </div>
+
+    <footer>
+        🕊️ Саха өбүгэтэ — биһиги өйбүт-санаабыт · Предки саха — наша мудрость 🕊️
+    </footer>
+</div>
+
+<script>
+    // КОЛЕСО
+    const wheelQuestions = [
+        { q: 'Как называется священное древо?', a: 'Аал Луук Мас' },
+        { q: 'Кто такой Байанай?', a: 'Дух охоты' },
+        { q: 'Что такое ысыах?', a: 'Праздник лета' },
+        { q: 'Чем занимались женщины?', a: 'Выделка шкур, шитьё' },
+        { q: 'Как звали шамана?', a: 'Ойуун' },
+        { q: 'Из чего делали урасу?', a: 'Береста' },
+        { q: 'Что такое алгыс?', a: 'Благословение' },
+        { q: 'Кого почитали охотники?', a: 'Байанай' },
+        { q: 'Что пили из кобыльего молока?', a: 'Кымыс' },
+        { q: 'Что соединяет миры?', a: 'Аал Луук Мас' }
+    ];
+
+    function spinWheel() {
+        const rand = Math.floor(Math.random() * 10);
+        document.getElementById('wheelQuestion').innerText = '❓ ' + wheelQuestions[rand].q;
+        document.getElementById('wheelAnswer').innerText = '🔍 Ответ: ' + wheelQuestions[rand].a;
+    }
+
+    // ПИКТИОНАРИ
+    const pictionaryItems = [
+        { emoji: '🏹', word: 'Лук', sah: 'Салаа' },
+        { emoji: '🔥', word: 'Очаг', sah: 'Оһох' },
+        { emoji: '🌳', word: 'Древо', sah: 'Аал Луук Мас' },
+        { emoji: '🐴', word: 'Лошадь', sah: 'Сылгы' },
+        { emoji: '🦌', word: 'Олень', sah: 'Таба' },
+        { emoji: '🧙', word: 'Шаман', sah: 'Ойуун' },
+        { emoji: '🏕️', word: 'Юрта', sah: 'Ураһа' },
+        { emoji: '🥛', word: 'Кумыс', sah: 'Кымыс' },
+        { emoji: '⛓️', word: 'Коновязь', sah: 'Сэргэ' },
+        { emoji: '📜', word: 'Эпос', sah: 'Олоҥхо' }
+    ];
+
+    let pictionaryScore = 0;
+    function renderPictionary() {
+        const grid = document.getElementById('pictionaryGrid');
+        grid.innerHTML = '';
+        pictionaryItems.forEach((item, idx) => {
+            const card = document.createElement('div');
+            card.className = 'pictionary-card';
+            card.innerHTML = `<div class="pictionary-emoji">${item.emoji}</div>
+                               <input class="pictionary-word" id="pic${idx}" placeholder="тыл?">`;
+            card.onclick = (e) => e.stopPropagation();
+            grid.appendChild(card);
+        });
+    }
+
+    document.addEventListener('input', (e) => {
+        if (e.target.classList.contains('pictionary-word')) {
+            const idx = parseInt(e.target.id.replace('pic', ''));
+            if (!isNaN(idx) && e.target.value.toLowerCase().includes(pictionaryItems[idx].word.toLowerCase())) {
+                pictionaryScore++;
+                document.getElementById('pictionaryScore').innerText = `Счёт: ${pictionaryScore}/10`;
+                e.target.style.background = '#b3e0b3';
+                e.target.disabled = true;
+            }
+        }
+    });
+
+    // ТРОПА ПРЕДКОВ
+    const trailPairs = [
+        { word: 'Алгыс', desc: 'Благословение' },
+        { word: 'Ысыах', desc: 'Праздник лета' },
+        { word: 'Ойуун', desc: 'Шаман' },
+        { word: 'Байанай', desc: 'Дух охоты' },
+        { word: 'Сэргэ', desc: 'Коновязь' },
+        { word: 'Ураһа', desc: 'Берестяная юрта' },
+        { word: 'Кымыс', desc: 'Кобылье молоко' },
+        { word: 'Олоҥхо', desc: 'Героический эпос' }
+    ];
+
+    let trailCards = [];
+    let selectedIndex = null;
+    let matched = 0;
+
+    function initTrail() {
+        trailCards = [];
+        trailPairs.forEach((pair, idx) => {
+            trailCards.push({ text: pair.word, pairId: idx, type: 'word' });
+            trailCards.push({ text: pair.desc, pairId: idx, type: 'desc' });
+        });
+        trailCards.sort(() => Math.random() - 0.5);
+        renderTrail();
+    }
+
+    function renderTrail() {
+        const map = document.getElementById('trailMap');
+        map.innerHTML = '';
+        trailCards.forEach((card, idx) => {
+            const node = document.createElement('div');
+            node.className = 'trail-node';
+            node.dataset.index = idx;
+            node.dataset.pairId = card.pairId;
+            node.dataset.type = card.type;
+            node.textContent = card.text;
+            node.onclick = () => selectTrailNode(node, idx);
+            map.appendChild(node);
+        });
+    }
+
+    function selectTrailNode(node, idx) {
+        if (node.classList.contains('revealed')) return;
+        if (selectedIndex === null) {
+            node.classList.add('revealed');
+            selectedIndex = idx;
+        } else {
+            const first = trailCards[selectedIndex];
+            const second = trailCards[idx];
+            if (first.pairId === second.pairId && first.type !== second.type) {
+                matched++;
+                document.querySelector(`.trail-node[data-index="${selectedIndex}"]`).classList.add('revealed');
+                node.classList.add('revealed');
+                if (matched === trailPairs.length) {
+                    document.getElementById('trailMsg').textContent = '🎉 Ты прошёл тропу предков!';
+                }
+            } else {
+                document.querySelector(`.trail-node[data-index="${selectedIndex}"]`).classList.remove('revealed');
+            }
+            selectedIndex = null;
+        }
+    }
+
+    function resetTrail() {
+        initTrail();
+        matched = 0;
+        selectedIndex = null;
+        document.getElementById('trailMsg').textContent = '';
+    }
+
+    window.onload = function() {
+        renderPictionary();
+        initTrail();
+    };
+</script>
+</body>
+</html>
